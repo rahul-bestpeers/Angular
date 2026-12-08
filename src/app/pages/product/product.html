@@ -1,1 +1,56 @@
-<p>product works!</p>
+<nav class="flex gap-2">
+  <!-- here if 
+     i use dont use first "/"
+     - then overall path become => "http://localhost:4200/pages/product/pages/product-details/100"
+     but if i use "/"
+    - then overall path become => http://localhost:4200/pages/product-details/101
+    -->
+  <h3 class="">Route paramete with routerlink</h3>
+
+  <!--1. Route paramete with routerlink -->
+  <a [routerLink]="['/pages/product-details/100']">Laptop</a>
+  <a [routerLink]="['/pages/product-details/101']">Mobile</a>
+  <a [routerLink]="['/pages/product-details/102']">Charger</a>
+</nav>
+
+<!--2. Route paramete with Navigate() -->
+<!-- <h3 class="">Route paramete with Navigate()</h3>
+
+<nav class="flex gap-2">
+  <button (click)="viewDetails(100)" class="bg-blue-500 text-white rounded px-3 pu-1">
+    Laptop
+  </button>
+
+  <button (click)="viewDetails(101)" class="bg-blue-500 text-white rounded px-3 pu-1">
+    Mobile
+  </button>
+
+  <button (click)="viewDetails(102)" class="bg-blue-500 text-white rounded px-3 pu-1">
+    Charger
+  </button>
+</nav> -->
+
+<!--3. query parameter with routerlink -->
+<h3 class="">query parameter with routerlink</h3>
+<nav class="flex gap-2">
+  <a routerLink="/pages/product" [queryParams]="{ category: 'laptop', sort: 'price' }">Laptop</a>
+  <a routerLink="/pages/product" [queryParams]="{ category: 'mobile', sort: 'price' }">Mobile</a>
+  <a routerLink="/pages/product" [queryParams]="{ category: 'charger', sort: 'price' }">Charger</a>
+</nav>
+
+<!--4. query parameter with navigate() -->
+<h3 class="">query parameter with navigate()</h3>
+
+<nav class="flex gap-2">
+  <button (click)="viewDetails('laptop')" class="bg-blue-500 text-white rounded px-3 pu-1">
+    Laptop
+  </button>
+
+  <button (click)="viewDetails('mobile')" class="bg-blue-500 text-white rounded px-3 pu-1">
+    Mobile
+  </button>
+
+  <button (click)="viewDetails('charger')" class="bg-blue-500 text-white rounded px-3 pu-1">
+    Charger
+  </button>
+</nav>
