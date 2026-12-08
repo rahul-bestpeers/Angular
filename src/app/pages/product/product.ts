@@ -36,7 +36,7 @@ export class Product implements OnInit{
   // Route parameter with Navigate()
   viewDetails(category: string) {
     console.log(category);
-    this.router.navigate(['pages/products', category], { // 2nd make the category as query param
+    this.router.navigate(['pages/products', category], { // 2nd object parameter make the category as query param
       queryParams:{
         category:category
       }

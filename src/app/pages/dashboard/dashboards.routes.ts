@@ -4,10 +4,13 @@ import { Profile } from '../profile/profile';
 import { Setting } from '../setting/setting';
 import { Order } from '../order/order';
 import { Dashboard } from './dashboard';
+import { dashChildGuard } from '../../guards/dash-child-guard';
+import { unsavedChangesGuard } from '../../guards/unsaved-changes-guard';
 
 export const DASHBOARD_ROUTE: Route = {
   path: '',
   component: Dashboard,
+  canActivateChild:[dashChildGuard],
   children: [
     {
       path: '',
@@ -20,6 +23,7 @@ export const DASHBOARD_ROUTE: Route = {
     },
     {
       path: 'profile',
+      canDeactivate:[unsavedChangesGuard],
       //   component: Profile,
       loadComponent: () => import('../profile/profile').then((c) => c.Profile),
     },

@@ -145,3 +145,13 @@ QUICK INTERVIEW REVISION
    - module based app use loadchildren
    - standalone component based app use lazyloading
 - Preloading = combination of lazy and eagers, first load the initial/eager loading components and then loads the lazy loaded component in the background
+
+# Types of Routeguards
+- canActivate - user can access any route or not
+- canActivateChild = protect child or nested routes
+- canDeactivate - wheather a user can leave the current route [eg.unsaved-form]
+- canMatch - wheather route shall be considered while matching other similar routes
+ # setup guard
+ng g guard guards/auth
+
+- routeguards doesnot protect completely if backend doesnot impl it.

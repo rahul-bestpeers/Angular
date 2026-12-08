@@ -6,8 +6,10 @@ import { About } from './pages/about/about';
 import { Product } from './pages/product/product';
 import { Login } from './pages/login/login';
 import { Register } from './pages/register/register';
-import { ProductDetail } from './product-detail/product-detail';
+import { ProductDetail } from './pages/product-detail/product-detail';
 import { Dashboard } from './pages/dashboard/dashboard';
+import { authGuard } from './guards/auth-guard';
+import { dashboardMatchGuard } from './guards/dashboard-match-guard';
 
 /**
 - module based app use loadchildren <loadChildren>
@@ -56,9 +58,14 @@ export const routes: Routes = [
   {
     // since dashboards has its child component so it will have its own RouterOutlet
     path: 'pages/dashboard',
+    // canActivate:[authGuard], //tell angular to check guard before activation the dashboards
+    canMatch:[dashboardMatchGuard], // match the route 
     // component:Dashboard,
     loadChildren: () =>
       import('./pages/dashboard/dashboards.routes').then((m) => [m.DASHBOARD_ROUTE]),
+    // difference in canMatch vs canActive
+    // canActivte check wheater the routes is accessible or not 
+    // canMatch check for matching route if matched then run
   },
   //   wild card route should always be at last
   {
