@@ -137,3 +137,11 @@ QUICK INTERVIEW REVISION
 
 ====================================================
 */
+
+# TYpes of loading
+
+- Eager = small apps- loads all component on app start works by default in route.ts without any extra config
+- Lazyload or loadchildre = only when component is on viewport or on demand loading.
+   - module based app use loadchildren
+   - standalone component based app use lazyloading
+- Preloading = combination of lazy and eagers, first load the initial/eager loading components and then loads the lazy loaded component in the background

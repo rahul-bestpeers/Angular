@@ -13,6 +13,11 @@ import { Profile } from './pages/profile/profile';
 import { Setting } from './pages/setting/setting';
 import { Order } from './pages/order/order';
 
+/**
+- module based app use loadchildren <loadChildren>
+- standalone component based app use lazyloading <loadComponent>
+*/
+
 export const routes: Routes = [
   {
     path: '',
@@ -20,20 +25,25 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
+    // this is lazyloading
     path: 'pages/login',
-    component: Login,
+    // component: Login,
+    loadComponent: () => import('./pages/login/login').then((c) => c.Login),
   },
   {
+    //default eager loading
     path: 'pages/register',
     component: Register,
   },
   {
     path: 'pages/about',
-    component: About,
+    // component: About,
+    loadComponent: () => import('./pages/about/about').then((c) => c.About),
   },
   {
     path: 'pages/contact',
-    component: Contact,
+    // component: Contact,
+    loadComponent: () => import('./pages/contact/contact').then((c) => c.Contact),
   },
   {
     path: 'pages/home',
@@ -47,33 +57,33 @@ export const routes: Routes = [
     path: 'pages/product-details/:id', // id route parameter and : means id is dynamic
     component: ProductDetail,
   },
-  { // since dashboards has its child component so it will have its own RouterOutlet
-    path:'pages/dashboard',
-    component:Dashboard,
-    children:[ 
+  {
+    // since dashboards has its child component so it will have its own RouterOutlet
+    path: 'pages/dashboard',
+    component: Dashboard,
+    children: [
       {
-        path:'',
-        redirectTo:'dashboard-home',
-        pathMatch:'full'
-
+        path: '',
+        redirectTo: 'dashboard-home',
+        pathMatch: 'full',
       },
       {
-        path:'dashboard-home',
-        component:DashboardHome
+        path: 'dashboard-home',
+        component: DashboardHome,
       },
       {
-        path:'profile',
-        component:Profile
+        path: 'profile',
+        component: Profile,
       },
       {
-        path:'setting',
-        component:Setting
+        path: 'setting',
+        component: Setting,
       },
       {
-        path:'order',
-        component:Order
+        path: 'order',
+        component: Order,
       },
-    ]
+    ],
   },
   //   wild card route should always be at last
   {
