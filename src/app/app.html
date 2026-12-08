@@ -3,16 +3,15 @@
 </div>
 <nav>
   <ul class="flex gap-10">
-   <li> <a routerLink ="/pages/home">Home</a></li>
-   <li> <a routerLink="/pages/product">Product</a></li>
-   <li> <a routerLink="/pages/about">About</a></li>
-   <li> <a routerLink="/pages/contact">Contact</a></li>
-   <li> <a routerLink="/pages/login">Login</a></li>
-   <li> <a routerLink="/pages/register">Register</a></li>
+    <li><a routerLink="/pages/home" routerLinkActive="bg-green-400">Home</a></li>
+    <li><a routerLink="/pages/about" routerLinkActive="bg-green-400">About</a></li>
+    <li><a routerLink="/pages/contact" routerLinkActive="bg-green-400">Contact</a></li>
+    <li><a routerLink="/pages/product" routerLinkActive="bg-green-400">Product</a></li>
+    <li><a routerLink="/pages/dashboard" routerLinkActive="bg-green-400">Dashboard</a></li>
 
     <!--  
-    <li routerLink="/pages/product">Contact</li> //relative path navigation
-    <li routerLink="/pages/product">Contact</li> // simple static route
+    <li routerLink="pages/product">Contact</li> //absolute-path navigation
+    <li routerLink="/pages/product">Contact</li> // relative-path simple static route
     <li routerLink="'/pages/product'">Contact</li> // route comes from ts variable or expression ie
     <li [routerLink]="['/pages/product', 'id']">Contact</li> // dynamic routing recommended
     -->
