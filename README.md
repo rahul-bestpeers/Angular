@@ -1,59 +1,139 @@
-# AngularPractise
+/*
+====================================================
+ANGULAR ROUTING - ROUTERLINK DIFFERENCES
+====================================================
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.5.
+// 1. Relative Navigation
+<li routerLink="pages/product">Contact</li>
+// Navigates relative to the current route.
+// Does not start with '/'.
+// Example: Current route = /dashboard
+// Result = /dashboard/pages/product
 
-## Development server
 
-To start a local development server, run:
+// 2. Absolute / Static Navigation
+<li routerLink="/pages/product">Contact</li>
+// Navigates from the application root.
+// Starts with '/'.
+// Best for fixed/static routes.
+// Result = /pages/product
 
-```bash
-ng serve
-```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+// 3. Property Binding / Expression-Based Navigation
+<li [routerLink]="productRoute">Contact</li>
+// Route comes from a TypeScript variable or expression.
+// Example in TS:
+// productRoute = '/pages/product';
+// Useful when the route is stored in a variable.
 
-## Code scaffolding
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+// 4. Array-Based / Dynamic Navigation (Recommended)
+<li [routerLink]="['/pages/product', productId]">Contact</li>
+// Uses an array to construct the URL.
+// Supports dynamic route parameters.
+// Example in TS:
+// productId = 101;
+// Result = /pages/product/101
 
-```bash
-ng generate component component-name
-```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+====================================================
+IMPORTANT ROUTER IMPORTS - STANDALONE APPROACH
+====================================================
 
-```bash
-ng generate --help
-```
+// 1. app.routes.ts
 
-## Building
+import { Routes } from '@angular/router';
+// Routes: Used to define application routes.
 
-To build the project run:
 
-```bash
-ng build
-```
+// 2. app.config.ts
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+import { provideRouter } from '@angular/router';
+// provideRouter(): Registers/configures routes in standalone applications.
 
-## Running unit tests
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+// 3. app.component.ts
 
-```bash
-ng test
-```
+import { RouterLink } from '@angular/router';
+// RouterLink: Enables navigation through HTML templates.
 
-## Running end-to-end tests
+import { RouterOutlet } from '@angular/router';
+// RouterOutlet: Placeholder where routed components are rendered.
 
-For end-to-end (e2e) testing, run:
 
-```bash
-ng e2e
-```
+// 4. Other important router imports
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+import { Router } from '@angular/router';
+// Router: Used for programmatic navigation from TypeScript.
+// Example: this.router.navigate(['/product', 101]);
 
-## Additional Resources
+import { ActivatedRoute } from '@angular/router';
+// ActivatedRoute: Access current route parameters and query parameters.
+// Example: this.route.snapshot.paramMap.get('id');
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+import { RouterLinkActive } from '@angular/router';
+// RouterLinkActive: Adds CSS class to the currently active route.
+
+import { withRouterConfig } from '@angular/router';
+// withRouterConfig(): Configures router behavior.
+
+====================================================
+IMPORTANT ROUTING METHODS
+====================================================
+
+// Static route
+{ path: 'product', component: ProductComponent }
+
+// Dynamic route
+{ path: 'product/:id', component: ProductComponent }
+
+// Wildcard route (Page Not Found)
+{ path: '**', component: NotFoundComponent }
+
+// Default route / Redirect
+{ path: '', redirectTo: 'product', pathMatch: 'full' }
+
+// Query parameters
+<a [routerLink]="['/product']"
+   [queryParams]="{ category: 'mobile' }">
+   Products
+</a>
+// Result: /product?category=mobile
+
+
+====================================================
+NGMODULE-BASED ROUTING (OLDER APPROACH)
+====================================================
+
+import { NgModule } from '@angular/core';
+// NgModule: Defines an Angular module.
+
+import { RouterModule, Routes } from '@angular/router';
+// RouterModule: Provides routing functionality.
+// Routes: Defines application routes.
+
+// RouterModule.forRoot(routes)
+// Registers root application routes.
+
+// RouterModule.forChild(routes)
+// Registers feature-module routes.
+
+
+====================================================
+QUICK INTERVIEW REVISION
+====================================================
+
+// routerLink       -> Template-based navigation.
+// Router           -> Programmatic navigation.
+// RouterOutlet     -> Displays routed components.
+// ActivatedRoute   -> Reads route parameters.
+// RouterLinkActive -> Highlights active navigation.
+// Routes           -> Defines application routes.
+// provideRouter()  -> Configures standalone routing.
+// forRoot()        -> Configures root NgModule routing.
+// forChild()       -> Configures feature-module routing.
+// path: ':id'      -> Dynamic route parameter.
+// queryParams      -> Passes query-string parameters.
+
+====================================================
+*/
