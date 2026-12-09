@@ -155,3 +155,36 @@ QUICK INTERVIEW REVISION
 ng g guard guards/auth
 
 - routeguards doesnot protect completely if backend doesnot impl it.
+
+# Directives
+
+- A directive is a class in Angular that allows us to add custom behavior to elements or change their appearance and structure in the DOM.
+
+## TYpes of directive
+- Component directive - define resuable ui with their own template
+   - @Component
+   - unlike other directive component directive has its own html template and control its own view.
+
+- Attribute directive - changes appearance or behaviour of an element, component or other directive.
+   - ngClass, ngStyle, ngModel
+   - need to import commonModule in import array of the component
+   - modify the existing element.
+
+- Structural directive - change dom layout by adding or removing element.
+   - *ngIf, *ngFor, *ngSwitch
+   - need to import commonModule in import array of the component
+
+- Built in directive
+   - ngClass : Used to dynamically add or remove CSS classes.
+   - ngStyle : Used to dynamically apply styles. inline element
+   - ngModel : Used for two-way data binding, especially with template-driven form
+   - nglf : Traditionally used for conditional rendering.
+   - ngFor : Traditionally used to iterate over a collection.
+   - ngSwitch: Traditionally used for multiple conditional cases
+
+- Custom Directives:
+
+Definition: User-defined directives that allow us to add custom behavior or modify the appearance or behavior of existing elements in an Angular application.
+- mostly act as attribute directive.
+- CLI Command: ng g d directive-name
+- Common APIs: ElementRef, HostListener, & inject()
