@@ -167,12 +167,12 @@ ng g guard guards/auth
 
 - Attribute directive - changes appearance or behaviour of an element, component or other directive.
    - ngClass, ngStyle, ngModel
-   - need to import commonModule in import array of the component
+   - need to import **commonModule**  in import array of the component
    - modify the existing element.
 
 - Structural directive - change dom layout by adding or removing element.
    - *ngIf, *ngFor, *ngSwitch
-   - need to import commonModule in import array of the component
+   - need to import **commonModule** in import array of the component
 
 - Built in directive
    - ngClass : Used to dynamically add or remove CSS classes.
@@ -188,3 +188,12 @@ Definition: User-defined directives that allow us to add custom behavior or modi
 - mostly act as attribute directive.
 - CLI Command: ng g d directive-name
 - Common APIs: ElementRef, HostListener, & inject()
+
+## Modern Directive - control flow
+=> need not to import **commonModule**  
+- @if
+- @else
+- @else if
+- @for
+- @empty
+- @switch

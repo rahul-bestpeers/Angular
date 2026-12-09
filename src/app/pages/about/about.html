@@ -3,37 +3,61 @@
     <h2 class="text-3xl text-blue-500 mb-5">Directives</h2>
 
     <div class="text-center mb-10">
-        <b>Attribute Directives</b>
-        <div [ngClass]="isActive ? 'active':'inactive'">
-            User Status - using ngClass
-        </div>
-        <p [ngStyle]="{color:textColor}">
-            User Status - with ngStyle
-        </p>
+      <b>Attribute Directives</b>
+      <!-- <div [ngClass]="isActive ? 'active' : 'inactive'">User Status - using ngClass</div>
+      <p [ngStyle]="{ color: textColor }">User Status - with ngStyle</p> -->
 
-        <hr class="m-5">
-        <b>Structural Directives</b>
+      <hr class="m-5" />
+      <b>Structural Directives</b>
 
-         <p *ngIf="isActive">
+      <!-- 
+        <p *ngIf="isActive" else otherTemplate>
             User Status - with *ngIf
-        </p>
-        <ul>
+        </p> 
+        <ng-template #otherTemplate>
+            <p>pls login</p>
+        </ng-template>
+        
+        -->
+      @if (role == 'user') {
+        <p>User Status - with with if new directive syntax</p>
+      } @else if (role == 'admin') {
+        <p>Admin user Status - with with if new directive syntax</p>
+      } @else {
+        <p>pls login</p>
+      }
+
+      <!-- <ul>
             <li *ngFor="let user of users">
                 *ngFor {{user}}
             </li>
         </ul>
-
+         -->
+      <ul>
+        @for (user of users; track user) {
+          <li>{{ user }}</li>
+        }
+      </ul>
+      <!--
         <div  [ngSwitch]="'status'">
             <p *ngSwitchCase="'active'"> User is active</p>
             <p *ngSwitchCase="'inactive'"> User is inactive</p>
             <p *ngSwitchDefault="'active'"> User status is unknown</p>
-        </div>
+        </div> -->
+      @switch (status) {
+        @case ('active') {
+          <p>User is active</p>
+        }
+        @case ('inactive') {
+          <p>User is inactive</p>
+        }
+        @default {
+          <p>User status is unknown</p>
+        }
+      }
 
-
-        <b>Custom Directives</b>
-         <p appTextStyle>
-            Example of Custom Directives
-        </p>
+      <b>Custom Directives</b>
+      <p appTextStyle>Example of Custom Directives</p>
     </div>
   </div>
 </div>
