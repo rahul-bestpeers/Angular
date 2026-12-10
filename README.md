@@ -238,3 +238,21 @@ Definition: User-defined directives that allow us to add custom behavior or modi
 
 - ViewChild decorator allow to access element, component and directives from component view and ElementRef provide reference to the actual dom element
 - ng-template doesnot displayt the content immediately but can be used later when needed.
+
+
+# Signal
+- In angular 22 - onpush is now a default change detection strategy
+Why We Need Signal?
+> Reactive state management
+> Angular can track state changes
+> Automatically update the UI when state changes
+> More precise and efficient reactivity
+> Modern approach to state management in Angular
+
+- Two types of signal
+   - writable
+   - computed
+
+## writables
+- set = to update to any value
+- update = new value based on current value 
