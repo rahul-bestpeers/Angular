@@ -256,3 +256,49 @@ Why We Need Signal?
 ## writables
 - set = to update to any value
 - update = new value based on current value 
+
+# computed signal
+- computed(()=>return val)
+- use to calculate value
+- Derived State = Creates a value based on one or more existing Signals.
+- Lazy Evaluation = The computed value is evaluated when it is needed.
+- Memoization = Angular caches the computed result until its dependencies change.
+- Read-Only = A Computed Signal cannot be directly updated using set() or update()
+- Automatic Dependency Tracking = Angular automatically tracks the Signals used by the computation.
+- computed automatically track **all the signal** which are used inside the computed.
+
+
+# effect
+- effect()
+- use to perform action when reactive state changes.
+Side Effects = Reactive Side Effects Runs code in response to changes in Signal state.
+Logging & APIs = Logging & Browser APIs Can be used for logging or interacting with browser APIs such as localStorage.
+Auto Tracking = Automatic Dependency Tracking Angular tracks the Signals read inside the effect.
+-  effecte are useful for things like
+   - to stored the changed value in browser storage.
+   - usecase suppose if the user change the field name and i want to update the admin about this action then effect will came into existence
+
+# Readonly
+- asReadonly():
+- readonly cannot be change but if the value of source is change then it will automatically reflect in readonly variable.
+- Controlled State Access = Allows consumers to read state without changing it.
+- Private Writable = State The original Signal remains writable inside its owner.
+- Encapsulation = Keeps the internal state protected from direct modification.
+- asReadonly() = Creates a read-only view of a Writable Signal.
+- Public Readonly State = Other parts of the application receive only read access ..
+
+Angular Signals
+
+# signal + service
+- Shared Reactive State = Allows multiple components to react to the same state.
+- Private Writable Signals = Keeps state changes controlled inside the service.
+- Readonly State = Exposes state safely to consuming components.
+- Computed State = Creates derived values from the service's Signals.
+- Centralized State Management = Keeps related application state and logic in one place.
+
+
+
+
+
+
+
