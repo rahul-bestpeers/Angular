@@ -16,7 +16,7 @@ export class ProductDetail implements OnInit{
   // paramMap is a observable so to retrieve its value we have to subscribe to it.
   // this is to read the route paramenter when componenet is initialized
   ngOnInit(): void {
-    // 1. Route parameter with Routerlink
+    //! 1. Route parameter with Routerlink
     this.activatedRoute.paramMap.subscribe((param)=>{
       const id = param.get('id') //id is what describe in the route
       // console.log("productId", id)
@@ -24,7 +24,7 @@ export class ProductDetail implements OnInit{
       // API to fetch the data. 
     })
 
-    // 2. Route parameter with Navigate()
+    //! 2. Route parameter with Navigate()
     // this is done inside product component file
     
   }

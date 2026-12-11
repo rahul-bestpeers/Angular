@@ -1,56 +1,93 @@
-<nav class="flex gap-2">
-  <!-- here if 
+<div class="w-1/2 mx-auto">
+  <!--1. Route paramete with routerlink -->
+  <nav class="grid grid-cols-2 gap-1">
+    <!-- here if 
      i use dont use first "/"
      - then overall path become => "http://localhost:4200/pages/product/pages/product-details/100"
      but if i use "/"
     - then overall path become => http://localhost:4200/pages/product-details/101
     -->
-  <h3 class="">Route paramete with routerlink</h3>
+    <h3 class="border-2 border-gray-200 rounded p-2 m-1 flex items-center justify-start">
+      1. &nbsp; <strong> Route parameter</strong> &nbsp; with routerlink
+    </h3>
+    <div class="border-2 border-gray-200 rounded p-2 m-1 flex items-center justify-start gap-1">
+      <button class="bg-red-400 text-white border-1 rounded px-1 py-1">
+        <a [routerLink]="['/pages/product-details/100']">Laptop</a>
+      </button>
+      <button class="bg-red-400 text-white border-1 rounded px-1 py-1">
+        <a [routerLink]="['/pages/product-details/101']">Mobile</a>
+      </button>
+      <button class="bg-red-400 text-white border-1 rounded px-1 py-1">
+        <a [routerLink]="['/pages/product-details/102']">Charger</a>
+      </button>
+    </div>
+  </nav>
 
-  <!--1. Route paramete with routerlink -->
-  <a [routerLink]="['/pages/product-details/100']">Laptop</a>
-  <a [routerLink]="['/pages/product-details/101']">Mobile</a>
-  <a [routerLink]="['/pages/product-details/102']">Charger</a>
-</nav>
+  <!--2. Route paramete with Navigate() -->
+  <nav class="grid grid-cols-2 gap-1 items-center my-1">
+    <h3 class="border-2 border-gray-200 rounded p-2 m-1 flex items-center justify-start">
+      2. &nbsp; <strong> Route parameter </strong> with Navigate() AND viewDetails
+    </h3>
+    <div class="border-2 border-gray-200 rounded p-2 m-1 flex items-center justify-start gap-1">
+      <!-- <button (click)="viewDetails(100)" class="bg-red-600 text-white border-1 rounded px-1 py-1">
+        Laptop
+      </button>
 
-<!--2. Route paramete with Navigate() -->
-<!-- <h3 class="">Route paramete with Navigate()</h3>
+      <button (click)="viewDetails(101)" class="bg-red-600 text-white border-1 rounded px-1 py-1">
+        Mobile
+      </button>
 
-<nav class="flex gap-2">
-  <button (click)="viewDetails(100)" class="bg-blue-500 text-white rounded px-3 pu-1">
-    Laptop
-  </button>
+      <button (click)="viewDetails(102)" class="bg-red-600 text-white border-1 rounded px-1 py-1">
+        Charger
+      </button> -->
+    </div>
+  </nav>
 
-  <button (click)="viewDetails(101)" class="bg-blue-500 text-white rounded px-3 pu-1">
-    Mobile
-  </button>
+  <!--3. query parameter with routerlink -->
+  <nav class="grid grid-cols-2 gap-1 items-center">
+    <h3 class="border-2 border-gray-200 rounded p-2 m-1 flex items-center justify-start">
+      &nbsp; <strong>3. Query parameter </strong> with routerlink
+    </h3>
+    <div class="border-2 border-gray-200 rounded p-2 m-1 flex items-center justify-start gap-1">
+      <button class="bg-blue-400 text-white border-1 rounded px-1 py-1">
+        <a routerLink="/pages/product" [queryParams]="{ category: 'laptop', sort: 'price' }"
+          >Laptop</a
+        >
+      </button>
+      <button class="bg-blue-400 text-white border-1 rounded px-1 py-1">
+        <a routerLink="/pages/product" [queryParams]="{ category: 'mobile', sort: 'price' }"
+          >Mobile</a
+        >
+      </button>
+      <button class="bg-blue-400 text-white border-1 rounded px-1 py-1">
+        <a routerLink="/pages/product" [queryParams]="{ category: 'charger', sort: 'price' }"
+          >Charger</a
+        >
+      </button>
+    </div>
+  </nav>
 
-  <button (click)="viewDetails(102)" class="bg-blue-500 text-white rounded px-3 pu-1">
-    Charger
-  </button>
-</nav> -->
+  <!--4. query parameter with navigate() -->
+  <nav class="grid grid-cols-2 gap-1 items-center">
+    <h3 class="border-2 border-gray-200 rounded p-2 m-1 flex flex-col items-start">
+      <div>&nbsp; <strong>4. Query parameter </strong> with Navigate() AND viewDetails</div>
+      <small class="text-red-500"
+        >Note: Have to comment 2 rows buttons only to see this as both used viewDetails</small
+      >
+    </h3>
 
-<!--3. query parameter with routerlink -->
-<h3 class="">query parameter with routerlink</h3>
-<nav class="flex gap-2">
-  <a routerLink="/pages/product" [queryParams]="{ category: 'laptop', sort: 'price' }">Laptop</a>
-  <a routerLink="/pages/product" [queryParams]="{ category: 'mobile', sort: 'price' }">Mobile</a>
-  <a routerLink="/pages/product" [queryParams]="{ category: 'charger', sort: 'price' }">Charger</a>
-</nav>
+    <div class="border-2 border-gray-200 rounded p-2 m-1 flex items-center justify-start gap-1">
+      <button (click)="viewDetails('laptop', 'ASC')" class="bg-blue-600 text-white border-1 rounded px-1 py-1">
+        Laptop
+      </button>
 
-<!--4. query parameter with navigate() -->
-<h3 class="">query parameter with navigate()</h3>
+      <button (click)="viewDetails('mobile', 'DESC')" class="bg-blue-600 text-white border-1 rounded px-1 py-1">
+        Mobile
+      </button>
 
-<nav class="flex gap-2">
-  <button (click)="viewDetails('laptop')" class="bg-blue-500 text-white rounded px-3 pu-1">
-    Laptop
-  </button>
-
-  <button (click)="viewDetails('mobile')" class="bg-blue-500 text-white rounded px-3 pu-1">
-    Mobile
-  </button>
-
-  <button (click)="viewDetails('charger')" class="bg-blue-500 text-white rounded px-3 pu-1">
-    Charger
-  </button>
-</nav>
+      <button (click)="viewDetails('charger', 'ASC')" class="bg-blue-600 text-white border-1 rounded px-1 py-1">
+        Charger
+      </button>
+    </div>
+  </nav>
+</div>

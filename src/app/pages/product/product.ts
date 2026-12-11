@@ -12,14 +12,15 @@ export class Product implements OnInit{
   private router = inject(Router);
   private activatedRoute = inject(ActivatedRoute)
 
-  // // 2. passing Route parameter using Navigate()
-  // // Route parameter with Navigate()
+  // EITHER THIS VIEWCHILD OR BELOW VIEWCHILD CAN BE USED AT A TIME
+  //! 2. passing Route parameter using Navigate()
+  // Route parameter with Navigate()
   // viewDetails(productId: number) {
   //   // console.log(productId);
   //   this.router.navigate(['pages/product-details', productId]);
   // }
 
-  //3. Reading query parameter using RouterLink
+  //! 3. Reading query parameter using RouterLink
   /**
    * queryParamMap is a OBSERVABLE so will have to subscrite to get value
    * */
@@ -32,13 +33,14 @@ export class Product implements OnInit{
     })
   }
 
-    // 4. passing Route parameter using Navigate()
+    //! 4. passing Route parameter using Navigate()
   // Route parameter with Navigate()
-  viewDetails(category: string) {
+  viewDetails(category: string, sort:string) {
     console.log(category);
-    this.router.navigate(['pages/products', category], { // 2nd object parameter make the category as query param
+    this.router.navigate(['/pages/product'], { // 2nd object parameter make the category as query param
       queryParams:{
-        category:category
+        category:category,
+        sort:sort
       }
     });
   }
