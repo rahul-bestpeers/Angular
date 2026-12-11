@@ -1,0 +1,10 @@
+<h2 class="mb-4 text-xl font-semibold">Child Component</h2>
+<p class="m-2">
+  <div><strong>userName: </strong> {{ userName_c() }}</div>
+  <div><strong>quantity: </strong> {{ quantity_c() }}</div>
+<p>
+<div class="flex gap-2 m-1">
+  <button class="rounded bg-red-500 px-3 py-2 text-white" (click)="onSave()">Save</button>
+  <button class="rounded bg-green-500 px-3 py-2 text-white" (click)="onSelect()">Selected User</button>
+  <button class="rounded bg-blue-500 px-3 py-2 text-white" (click)="increment()">Increment</button>
+</div>

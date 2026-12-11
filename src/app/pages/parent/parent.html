@@ -1,0 +1,17 @@
+<div class="flex gap-6">
+  <!-- Parent Component -->
+  <div class="w-1/2 rounded-1g border p-6 shadow m-10">
+    <h2 class="mb-4 text-xl font-semibold">Parent Component</h2>
+    <div>quantity_p: {{quantity_p()}}</div>
+  </div>
+
+  <!-- Child Component -->
+  <div class="w-1/2 rounded-1g border p-6 shadow m-10">
+    <app-child
+      [userName_c]="userName_p"
+      (saved_c)="handleSaved()"
+      (selectedUser_c)="handleSelected($event)"
+      [(quantity_c)]="quantity_p"
+    ></app-child>
+  </div>
+</div>

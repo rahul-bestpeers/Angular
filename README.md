@@ -144,7 +144,7 @@ QUICK INTERVIEW REVISION
 - Lazyload or loadchildre = only when component is on viewport or on demand loading.
    - module based app use loadchildren
    - standalone component based app use lazyloading
-- Preloading = combination of lazy and eagers, first load the initial/eager loading components and then loads the lazy loaded component in the background
+- Preloading = combination of lazy and eagers, first load the initial/eager loading components and then loads the lazy loaded component in the background. this is configured in <app.config.ts> by passing 2nd parameter as "withPreloading(PreloadAllModules)" in provideRouter.
 
 # Types of Routeguards
 - canActivate - user can access any route or not
@@ -296,6 +296,142 @@ Angular Signals
 - Computed State = Creates derived values from the service's Signals.
 - Centralized State Management = Keeps related application state and logic in one place.
 
+# Signal for communication b/w components
+- older - @input, @output, @model
+- input() = send data from parent to child or allow child to receive data from parent
+   - value are readonly in child component and cannot be changed inside child component using set or update.
+
+- output() = to send events or data back to parent component.
+   - used to nofity the parent component that event has occured in child component.
+   - communicate's event
+
+- model() = enable two way data binding b/w parent and child 
+   - model signal is writable in child component
+   - share and update value b/w parent and child component
+   - communicate value bidirectional
+
+
+# input vs output vs model
+
+## input() - Receive Data from Parent
+- Creates an Input Signal = Stores the value received from the parent as a Signal.
+- Receives data from the Parent Component =  Allows the parent to pass a value to the child.
+- Read the value using inputSignal() Call the Signal like a function to read its current value
+- Read-only in the Child Component = The child can read the value but cannot directly change it.
+- Use input.required() when the value is mandatory Ensures the parent must provide a value to the child.
+
+## output() - Emit Events to Parent
+- Creates an Output = Creates a communication channel for the child to notify the parent.
+- Used to notify the Parent Component = The child can inform the parent when something happens.
+- Emit events using .emit() = The child triggers the output by calling .emit().
+- Can emit a value with the event = The Child can send data along with the event ..
+- Parent listens using event binding = The Parent handles the event using (eventName) syntax.
+
+## model() - Two-Way Value Binding
+- Creates a writable Model Signal = Creates a Signal that can be both read and updated.
+- Value can be read and updated = Both the parent and child can participate in changing the value.
+- Supports two-way binding = Changes made by either side can be reflected on the other side.
+- Use set() and update() to change the value = Use these methods to update the Model Signal in the child.
+- Works with [( ... )] syntax = Enables Angular's two-way binding syntax for component values.
+
+
+
+
+
+
+04
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# QUESTION ASKED
+
+
+ <!-- Angular and RxJS -->
+- What are Standalone Components in Angular?
+- What is ViewEncapsulation in Angular?
+- What are Angular Pipes?
+- What are Angular Signals?
+
+
+- What is the difference between tap() and pipe()?
+- What is the Angular 22 release date?
+- What is the difference between <span> and <div>?
+- Can we change their default behavior using CSS?
+- What is strict in TypeScript?
+- What is Angular change detection?
+- What are Angular Signals?
+- What is the Angular component lifecycle?
+- What is the Angular application lifecycle?
+- Where can we perform initialization when starting an Angular application?
+- What is Dependency Injection (DI) in Angular?
+- How can we optimize Angular application performance?
+- What is lazy loading in Angular?
+- What are the benefits of Angular CLI?
+- What are HTTP interceptors in Angular?
+- How do we prepare data for Angular components?
+- Does ngOnInit() run before other lifecycle hooks?
+- How do we implement a singleton service in Angular?
+- What is the difference between a Promise and an Observable?
+- How do we configure and use Observables in Angular?
+- How do we convert an Observable into a Promise?
+- What are the most commonly used RxJS operators?
+- What is [(value)] in Angular?
+- How do we implement two-way binding in a child component?
+- In the child component, where does the value come from?
+- On the first and second clicks, what values are emitted by the child component?
+- What is the difference between git fetch and git pull?
+- How do we prepare data for Angular components without NgRx?
+- How do we prepare data for components entered through routing?
+- How do we prepare or fetch data before entering a routed component?
+
+- Angular 17 / SSO / AWS: We have an e-commerce application with high sales traffic. How can we automatically manage EC2 instances during high traffic and scale down when traffic decreases?
+
+
+- Angular Route Guards
+- Angular latest features
+- Angular Signals – Working
+- Standalone vs Regular Components
+- NgRx – State Management
+- Dependency Injection (DI)
+- Memory Leak Prevention
+- View Encapsulation – CSS Isolation
+- Route Guards – Authentication
+- APP_INITIALIZER
+- Lazy Loading
+- Parallel API Calls
+- `combineLatest`
+- Route Resolvers
+- Path Params vs Query Params
+- BehaviorSubject vs ReplaySubject
+- `forRoot()` vs `forChild()`
+
+- How do Angular modules work?
+- What is the purpose of imports, exports and providers in Angular modules?
+- If Module A contains Components B and C but exports only B, can Module D use Component C when it imports Module A?
+- If Module A imports Module B and Module C also imports Module B, can Module C use Module A?
+- How do you filter users based on role and combine first name and last name?
+- How do you trigger an API call for every user ID using RxJS?
+- What is the difference between switchMap, mergeMap and concatMap?
 
 
 

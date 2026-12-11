@@ -3,11 +3,12 @@
 </div>
 <nav>
   <ul class="mx-10 flex gap-10 justify-center bg-gray-100 my-3 p-1 rounded">
+    <li><a routerLink="/pages/parent" routerLinkActive="bg-green-400 rounded p-1">Signals-part-2</a></li>
     <li><a routerLink="/pages/signals" routerLinkActive="bg-green-400 rounded p-1">Signals</a></li>
     <li><a routerLink="/pages/home" routerLinkActive="bg-green-400 rounded p-1">Home</a></li>
     <li><a routerLink="/pages/about" routerLinkActive="bg-green-400 rounded p-1">About - Directives</a></li>
     <li><a routerLink="/pages/contact" routerLinkActive="bg-green-400 rounded p-1">Contact</a></li>
-    <li><a routerLink="/pages/product" routerLinkActive="bg-green-400 rounded p-1">Product</a></li>
+    <li><a routerLink="/pages/product" routerLinkActive="bg-green-400 rounded p-1">Product - Query & Params</a></li>
     <li><a routerLink="/pages/dashboard" routerLinkActive="bg-green-400 rounded p-1">Dashboard</a></li>
 
     <!--  
@@ -20,5 +21,5 @@
   </ul>
 </nav>
 
-
+<!-- this means when user clicks on the above routes then that will be rendered here ie below this above nav tag see also dashboar.html -->
 <router-outlet></router-outlet>

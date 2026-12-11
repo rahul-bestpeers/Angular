@@ -11,6 +11,8 @@ import { Dashboard } from './pages/dashboard/dashboard';
 import { authGuard } from './guards/auth-guard';
 import { dashboardMatchGuard } from './guards/dashboard-match-guard';
 import { Signals } from './pages/signals/signals';
+import { Parent } from './pages/parent/parent';
+import { Child } from './pages/child/child';
 
 /**
 - module based app use loadchildren <loadChildren>
@@ -20,7 +22,7 @@ import { Signals } from './pages/signals/signals';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'pages/signals',
+    redirectTo: 'pages/parent',
     pathMatch: 'full',
   },
   {
@@ -51,6 +53,14 @@ export const routes: Routes = [
   {
     path: 'pages/signals',
     component: Signals,
+  },
+  {
+    path: 'pages/parent',
+    component: Parent,
+  },
+  {
+    path: 'pages/child',
+    component: Child,
   },
   {
     path: 'pages/product',
