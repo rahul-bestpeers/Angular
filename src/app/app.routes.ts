@@ -13,6 +13,8 @@ import { dashboardMatchGuard } from './guards/dashboard-match-guard';
 import { Signals } from './pages/signals/signals';
 import { Parent } from './pages/parent/parent';
 import { Child } from './pages/child/child';
+import { ParentNew } from './pages/parent-new/parent-new';
+import { ChildNew } from './pages/child-new/child-new';
 
 /**
 - module based app use loadchildren <loadChildren>
@@ -61,6 +63,14 @@ export const routes: Routes = [
   {
     path: 'pages/child',
     component: Child,
+  },
+  {
+    path: 'pages/parent-new',
+    component: ParentNew,
+  },
+  {
+    path: 'pages/child-new',
+    component: ChildNew,
   },
   {
     path: 'pages/product',
