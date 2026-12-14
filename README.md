@@ -146,6 +146,38 @@ QUICK INTERVIEW REVISION
    - standalone component based app use lazyloading
 - Preloading = combination of lazy and eagers, first load the initial/eager loading components and then loads the lazy loaded component in the background. this is configured in <app.config.ts> by passing 2nd parameter as "withPreloading(PreloadAllModules)" in provideRouter.
 
+# When to use ngOnInit()
+
+- Angular runs ngOnInit() once right after the constructor executes and after all @Input() data-bound properties have received their initial values. Use it when you need to:
+• Read @Input() values. Input properties are undefined inside the constructor, so any setup logic relying on them belongs in ngOnInit().
+• Fetch initial data. Make HTTP/API calls through injected services to populate your component.
+• Set up subscriptions. Subscribe to observables or route parameters before the view renders.
+
+```js
+import { Component, Input, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-user-profile',
+  template: `<p>Welcome, {{ username }}</p>`
+})
+export class UserProfileComponent implements OnInit {
+  @Input() userId!: number;
+  username = '';
+
+  // Keep the constructor lightweight (mainly for dependency injection)
+  constructor() {}
+
+  // Runs once after userId is initialized
+  ngOnInit(): void {
+    this.loadUser(this.userId);
+  }
+
+  private loadUser(id: number): void {
+    // Initialization or API fetch logic here
+  }
+}
+```
+
 # Types of Routeguards
 - canActivate - user can access any route or not
 - canActivateChild = protect child or nested routes
@@ -352,8 +384,8 @@ model =two way binding b/w parent-child component and is signal based api
 
 # Services and Dependency Injection
 - cleaner, reusable and maintainable
-
-What is Service?
+- share data and functiona for multiple communication 4th one of above 5 communication
+- hat is Service?
 - A service is a reusable class that contains shared data, business logic, or functionality that can be used by different parts of our application.
 
 

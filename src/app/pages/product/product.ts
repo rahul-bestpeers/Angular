@@ -1,6 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { RouterLink } from '@angular/router';
+import { Shopping } from '../../service/shopping';
 
 @Component({
   imports: [RouterLink], //
@@ -11,6 +12,8 @@ import { RouterLink } from '@angular/router';
 export class Product implements OnInit{
   private router = inject(Router);
   private activatedRoute = inject(ActivatedRoute)
+  private shoppingService = inject(Shopping)
+  // protected shoppingService = inject(Shopping) // ! what iss diff public vs private vs protected
 
   // EITHER THIS VIEWCHILD OR BELOW VIEWCHILD CAN BE USED AT A TIME
   //! 2. passing Route parameter using Navigate()
