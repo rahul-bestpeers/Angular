@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, viewChild } from '@angular/core';
 import { ChildNew } from '../child-new/child-new';
 
 @Component({
@@ -18,5 +18,14 @@ export class ParentNew {
   }
   changeQuantity_p(value:number) {
     this.quantity_output_p2 = value
+  }
+
+  childRef = viewChild.required(ChildNew)
+  
+  changeMessage(){
+    this.childRef().changeMsg()
+  }
+  resetMessage(){
+    this.childRef().resetMsg()
   }
 }

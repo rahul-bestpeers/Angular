@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Child } from '../child/child';
+import { CartService } from '../../service/cart-service';
 
 @Component({
   imports: [Child],
@@ -8,6 +9,8 @@ import { Child } from '../child/child';
   templateUrl: './parent.html',
 })
 export class Parent {
+  // ! signal and service
+  cartService = inject(CartService)
   // ! input api
   userName_p = 'Data from Parent to Child';
 

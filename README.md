@@ -274,7 +274,7 @@ Why We Need Signal?
 Side Effects = Reactive Side Effects Runs code in response to changes in Signal state.
 Logging & APIs = Logging & Browser APIs Can be used for logging or interacting with browser APIs such as localStorage.
 Auto Tracking = Automatic Dependency Tracking Angular tracks the Signals read inside the effect.
--  effecte are useful for things like
+-  effect are useful for things like
    - to stored the changed value in browser storage.
    - usecase suppose if the user change the field name and i want to update the admin about this action then effect will came into existence
 
@@ -337,25 +337,24 @@ Angular Signals
 
 # signal part -3 [5 Ways of Component Communication]
 - input() = Parent-to-Child Communication
-- viewChild() = Direct Access to the Child Component
-- output() = Child-to-Parent Communication
-- Service + Signal = Communication Between Unrelated Components
+- output() = Child-to-Parent Communication [through-Event]
 - model() = Two-Way Communication
+- Service + Signal = Communication Between Unrelated Components
+- viewChild() = Direct Access to the Child Component
 
 ## ngmodel vs model
 ngmodel = two way binding with form control and is part of angular form api
 model =two way binding b/w parent-child component and is signal based api 
 
+## Service + Signal
+- see cartservice and signal component or parent-component for notifications 
 
 
+# Services and Dependency Injection
+- cleaner, reusable and maintainable
 
-
-
-
-
-
-
-
+What is Service?
+- A service is a reusable class that contains shared data, business logic, or functionality that can be used by different parts of our application.
 
 
 

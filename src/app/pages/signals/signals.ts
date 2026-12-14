@@ -1,5 +1,5 @@
 import { Component,signal, WritableSignal, computed, effect, inject } from '@angular/core';
-import { CartService } from '../../Service/cart-service';
+import { CartService } from '../../service/cart-service';
 
 @Component({
   imports: [],

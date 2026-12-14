@@ -1,8 +1,12 @@
+<p class="m-5 float-right text-3xl font-bold text-blue-700">
+  Notification
+  <b class="text-red-400 text-bold-700">{{ cartService.readonly_notificationCount() }} </b>
+</p>
 <div class="flex gap-6">
   <!-- Parent Component -->
   <div class="w-1/2 rounded-1g border p-6 shadow m-10">
     <h2 class="mb-4 text-xl font-semibold">Parent Component</h2>
-    <div>quantity_p: {{quantity_p()}}</div>
+    <div>quantity_p: {{ quantity_p() }}</div>
   </div>
 
   <!-- Child Component -->

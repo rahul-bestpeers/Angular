@@ -1,4 +1,4 @@
-import { Component, input, output, model } from '@angular/core';
+import { Component, input, output, model, signal } from '@angular/core';
 
 @Component({
   imports: [],
@@ -28,5 +28,15 @@ export class ChildNew {
 
   descrease_quantity_value_c() {
     this.quantity_value_c.update((q) => q-1);
+  }
+
+  // ! 5 view child
+  message = signal("Message inside child")
+
+  changeMsg(){
+    this.message.set("Message change by parent but method is in child")
+  }
+  resetMsg(){
+    this.message.set("Message reset by parent but method is in child")
   }
 }

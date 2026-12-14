@@ -5,6 +5,9 @@ import { Component, signal, WritableSignal, computed, effect } from '@angular/co
 export class CartService {
   price = signal(100);
   quantity = signal(100);
+  private notificatioCount = signal(5);
+
+  readonly_notificationCount = this.notificatioCount.asReadonly();
   readOnly_quantity = this.quantity.asReadonly();
 
   total = computed(() => {

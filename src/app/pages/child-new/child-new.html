@@ -14,7 +14,10 @@
     <div class="rounded-lg bg-purple-50 px-4 py-3 text-sm text-purple-700">
       <small>Username</small>
       <div>{{ userName_input_c() }}</div>
-      <button (click)="changeUsername_c()" class="rounded-lg bg-purple-500 px-5 py-3 font-semibold text-white hover:bg-orange-600">
+      <button
+        (click)="changeUsername_c()"
+        class="rounded-lg bg-purple-500 px-5 py-3 font-semibold text-white hover:bg-orange-600"
+      >
         Change userName
       </button>
     </div>
@@ -22,16 +25,27 @@
     <div class="rounded-lg bg-pink-50 px-4 py-3 text-sm text-pink-700">
       <small>Quantity</small>
       <div>{{ quantity_input_c() }}</div>
-      <button (click)="changeQuantity_c()" class="m-1 rounded-lg bg-orange-500 px-5 py-3 font-semibold text-white hover:bg-orange-600">
+      <button
+        (click)="changeQuantity_c()"
+        class="m-1 rounded-lg bg-orange-500 px-5 py-3 font-semibold text-white hover:bg-orange-600"
+      >
         Increase Quantity
       </button>
 
-      <button (click)="increase_quantity_value_c()" class="m-1 rounded-lg bg-orange-500 px-5 py-3 font-semibold text-white hover:bg-orange-600">
+      <button
+        (click)="increase_quantity_value_c()"
+        class="m-1 rounded-lg bg-orange-500 px-5 py-3 font-semibold text-white hover:bg-orange-600"
+      >
         Increase Quantity Model
       </button>
-      <button (click)="descrease_quantity_value_c()" class="m-1 rounded-lg bg-orange-500 px-5 py-3 font-semibold text-white hover:bg-orange-600">
+      <button
+        (click)="descrease_quantity_value_c()"
+        class="m-1 rounded-lg bg-orange-500 px-5 py-3 font-semibold text-white hover:bg-orange-600"
+      >
         Increase Quantity Model
       </button>
+
+      <p class="mt-4">Example of viewChild() : <b class="text-pink-700">{{message()}}</b></p>
     </div>
   </div>
 </div>

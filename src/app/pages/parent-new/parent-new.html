@@ -36,18 +36,24 @@
           </div>
         </div>
         <p class="mt-4 text-large font-bold text-white">
-            Parent Quantity [output] = {{quantity_output_p2}}
+          Parent Quantity [output] = {{ quantity_output_p2 }}
         </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <button (click)="changeMessage()" class="rounded-lg bg-green-300 px-5 py-3 text-white fond-semibold shadow hover:bg-green-600">
+            Change message 
+          </button>
+          <button (click)="resetMessage()" class="rounded-lg bg-green-600 px-5 py-3 text-white fond-semibold shadow hover:bg-green-300">
+            Reset message 
+          </button>
+        </div>
       </div>
 
       <!-- Child Component -->
-      <app-child-new 
-      [userName_input_c]="userName_input_p" 
-      [quantity_input_c]="quantity_input_p"
-
-      (quantity_change_c)="changeQuantity_p($event)"
-
-      [(quantity_value_c)]="quantity_input_p"
+      <app-child-new
+        [userName_input_c]="userName_input_p"
+        [quantity_input_c]="quantity_input_p"
+        (quantity_change_c)="changeQuantity_p($event)"
+        [(quantity_value_c)]="quantity_input_p"
       ></app-child-new>
     </div>
 
