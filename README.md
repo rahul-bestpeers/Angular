@@ -449,10 +449,28 @@ export class PostService {
 
 
 
+# HTTP interceptors
+- ng g interceptor [name or path]
 
+- Common Use Cases:
+01. Adding Authentication Headers
+02. JWT Authentication
+03. Logging Requests & Response
+04. Global Error Handling
+05. Showing loading Indicators
+06. Retry or Caching Logic
 
-
-
+## Types of HTTP interceptors
+1.  Functional Interceptors
+   Use HttpInterceptorFn; recommended for modern Angular applications.
+   - HTTP interceptors **request are immutable**
+   - have to register in app.config.ts file. provideHttpClient(withInterceptors([generated interceptor, errorInterceptor, loggingInterceptor])), //! seee all three working for understanding.
+   - **angular call the inceptors in the order the are registered and back in the reverse order.**
+   - **next(req) = return observable so we have to use pipe and in that i can use tap if i want to inspect the event coming from the observable. [obervable here is a http stream]**
+   - In fn interceptor use **inject** to make use of any services.
+   
+2. DI-based/Class Interceptors
+   Use the HttpInterceptor interface and a class; the older/traditional approach.
 
 
 # QUESTION ASKED
