@@ -5,10 +5,10 @@ import { Post } from '../model/post';
 @Service()
 export class PostService {
   http = inject(HttpClient);
-  postUrl = `https://jsonplaceholder.typicode.com/posts`;
+  public postUrl = `https://jsonplaceholder.typicode.com/posts`;
 
   getPosts() {
-    return this.http.get<Post[]>(`${this.postUrl}?_limit=5`);
+    return this.http.get<Post[]>(`${this.postUrl}?_limit=6`);
   }
 
   createPost(post: Omit<Post, 'id'>) {

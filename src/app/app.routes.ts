@@ -15,6 +15,7 @@ import { Parent } from './pages/parent/parent';
 import { Child } from './pages/child/child';
 import { ParentNew } from './pages/parent-new/parent-new';
 import { ChildNew } from './pages/child-new/child-new';
+import { HttpResource } from './http-resource/http-resource';
 
 /**
 - module based app use loadchildren <loadChildren>
@@ -75,6 +76,10 @@ export const routes: Routes = [
   {
     path: 'pages/product',
     component: Product,
+  },
+  {
+    path: 'pages/http-resource',
+    component: HttpResource,
   },
   {
     path: 'pages/product-details/:id', // id route parameter and : means id is dynamic

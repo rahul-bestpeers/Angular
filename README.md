@@ -388,6 +388,67 @@ model =two way binding b/w parent-child component and is signal based api
 - hat is Service?
 - A service is a reusable class that contains shared data, business logic, or functionality that can be used by different parts of our application.
 
+# Httpclient
+- sync
+- see code with commit id[ff45610fdcc605fed6f58971d62a494933ecb902]
+
+```js
+import { HttpClient } from '@angular/common/http';
+import { inject, Service } from '@angular/core';
+import { Post } from '../model/post';
+
+@Service()
+export class PostService {
+  http = inject(HttpClient);
+  postUrl = `https://jsonplaceholder.typicode.com/posts`;
+
+  getPosts() {
+    return this.http.get<Post[]>(`${this.postUrl}?_limit=5`);
+  }
+
+  createPost(post: Omit<Post, 'id'>) {
+    return this.http.post(`${this.postUrl}`, post);
+  }
+
+  updatePost(id: number, post: Post) {
+    return this.http.put(`${this.postUrl}/${id}`, post);
+  }
+  deletePost(id: number) {
+    return this.http.delete(`${this.postUrl}/${id}`);
+  }
+}
+```
+# Types of Resource API:
+- async
+1. resource() = General async operations using a promise-based loader. [resource()]
+2. rxResource() = Async operations where the data source is an RxJS Observable. [rxResource()]
+3. httpResource() = Reactive HTTP requests using Angular HttpClient. [httpResource()]
+
+
+ resourceAPI vs httpResource API
+| **Resource()**                                           | **httpResource()**                       |
+| -------------------------------------------------------- | ---------------------------------------- |
+| General-purpose asynchronous resource.                   | HTTP-focused asynchronous resource.      |
+| Works with custom asynchronous operations.               | Designed specifically for HTTP requests. |
+| Developer provides the loader function.                  | Angular handles the HTTP request.        |
+| Can use `fetch()` or other async APIs.                   | Uses Angular `HttpClient`.               |
+| Imported from `@angular/core`.                           | Imported from `@angular/common/http`.    |
+| Suitable for fetching data from different async sources. | Suitable for REST API communication.     |
+
+**Interview tip:**
+
+- `resource()` → Use when you want to load data using any custom async operation.
+- `httpResource()` → Use when you specifically want to make HTTP requests using Angular's `HttpClient`.
+
+ **httpResource()**  Methods
+- postResource.reload()
+- postResource.isLoading()
+- postResource.error()
+- postResource.hasValue()
+- postResource.value()
+
+
+
 
 
 

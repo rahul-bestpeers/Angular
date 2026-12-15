@@ -18,7 +18,7 @@ export class Contact implements OnInit {
   it is purely a visual indicator for developers that the variable holds an Observable (or a stream of data) rather than a plain value.
    */
   loadPosts() {
-    this.postService.getPosts().subscribe((d) => this.post$.set(d));
+    this.postService.getPosts().subscribe((data) => this.post$.set(data));
   }
 
   createPost() {
