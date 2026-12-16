@@ -1,0 +1,167 @@
+<div
+  class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4"
+>
+  <!-- Registration Card -->
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
+    <!-- Heading -->
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-gray-800">Reactive Forms</h1>
+    </div>
+
+    <form class="space-y-5" [formGroup]="reactiveForm" (ngSubmit)="onSubmit()">
+      <div>
+        <!-- First Name -->
+        <label for="firstname" class="block text-sm font-semibold text-gray-700 mb-2">
+          First Name
+        </label>
+        <input
+          id="firstname"
+          type="text"
+          required
+          placeholder="Enter your First Name"
+          /* it name should match  form group name*/
+          formControlName="firstName"
+          class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-800 placeholder-gray-400 outline-none transition duration-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+        />
+      </div>
+
+      <div>
+        <!-- Last Name -->
+        <label for="lastname" class="block text-sm font-semibold text-gray-700 mb-2">
+          Last Name
+        </label>
+        <input
+          id="lastname"
+          type="text"
+          required
+          placeholder="Enter your Last Name"
+          formControlName="lastName"
+          class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-800 placeholder-gray-400 outline-none transition duration-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none disabled:active:scale-100"
+        />
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
+          Email Address
+        </label>
+        <input
+          id="email"
+          type="email"
+          required
+          placeholder="Enter your email"
+          formControlName="email"
+          class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-800 placeholder-gray-400 outline-none transition duration-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+        />
+      </div>
+
+      <!-- Password -->
+      <div>
+        <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">
+          Password
+        </label>
+        <input
+          id="password"
+          type="password"
+          required
+          placeholder="Enter your password"
+          formControlName="password"
+          class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-800 placeholder-gray-400 outline-none transition duration-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+        />
+      </div>
+
+      <!-- checkbox -->
+      <div class="col col-grid-2 items-center gap-2">
+        <input
+          id="checkbox"
+          type="checkbox"
+          required
+          formControlName="isChecked"
+          class="col-span-1 rounded-lg border border-gray-300 px-4 py-3 text-gray-800 placeholder-gray-400 outline-none transition duration-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+        />
+        <label for="checkbox" class="text-sm font-semibold text-gray-700 mb-2"> Is checked </label>
+      </div>
+
+      <!-- NEsted form  -->
+      <div class="space-y-5" formGroupName="address">
+        <h5 class="text-center font-bold">Address</h5>
+        <div>
+          <!-- city -->
+          <label for="city" class="block text-sm font-semibold text-gray-700 mb-2"> City </label>
+          <input
+            id="city"
+            type="text"
+            required
+            placeholder="Enter your City"
+            /* it name should match  form group name*/
+            formControlName="city"
+            class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-800 placeholder-gray-400 outline-none transition duration-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+          />
+        </div>
+
+        <div>
+          <!-- State -->
+          <label for="state" class="block text-sm font-semibold text-gray-700 mb-2"> State </label>
+          <input
+            id="state"
+            type="text"
+            required
+            placeholder="Enter your State"
+            /* it name should match  form group name*/
+            formControlName="state"
+            class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-800 placeholder-gray-400 outline-none transition duration-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+          />
+        </div>
+
+        <div>
+          <!-- Pincode -->
+          <label for="pincode" class="block text-sm font-semibold text-gray-700 mb-2">
+            Pincode
+          </label>
+          <input
+            id="pincode"
+            type="number"
+            required
+            placeholder="Enter your pincode"
+            /* it name should match  form group name*/
+            formControlName="pincode"
+            class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-800 placeholder-gray-400 outline-none transition duration-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+          />
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        [disabled]="reactiveForm.invalid"
+        type="submit"
+        class="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white shadow-md transition duration-200 hover:bg-blue-700 hover:shadow-lg active:scale-95 focus:outline-none focus:ring-4 focus:ring-blue-200 disabled:cursor-not-allowed disabled:bg-gray-400 disabled:opacity-50 disabled:shadow-none disabled:hover:bg-gray-400 disabled:active:scale-100"
+      >
+        Submit
+      </button>
+
+      <!-- set default values -->
+      <button
+        (click)="setAllValues()"
+        class="w-full rounded-lg bg-yellow-600 px-4 py-3 font-semibold text-white shadow-md transition duration-200 hover:bg-yellow-700 hover:shadow-lg active:scale-95 focus:outline-none focus:ring-4 focus:ring-yellow-200"
+      >
+        Set All Default value
+      </button>
+
+      <!-- Patch.Values -->
+      <button
+        (click)="setPartialValues()"
+        class="w-full rounded-lg bg-green-600 px-4 py-3 font-semibold text-white shadow-md transition duration-200 hover:bg-green-700 hover:shadow-lg active:scale-95 focus:outline-none focus:ring-4 focus:ring-green-200"
+      >
+        Set Partial Default value
+      </button>
+
+      <!-- reset form -->
+      <button
+        (click)="resetAllValues()"
+        class="w-full rounded-lg bg-red-600 px-4 py-3 font-semibold text-white shadow-md transition duration-200 hover:bg-red-700 hover:shadow-lg active:scale-95 focus:outline-none focus:ring-4 focus:ring-red-200"
+      >
+        Reset Form
+      </button>
+    </form>
+  </div>
+</div>

@@ -489,8 +489,13 @@ export class PostService {
          });
 
 # Signal Forms
+- see home component and image
 
-
+# Reactive forms
+Building Blocks :
+- FormControl = A single form control (e.g. input field, checkbox)
+- FormGroup: = A group of form controls (e.g. a form with multiple fields)
+- FormArray: = An array of form controls or groups (e.g. a list of phone numbers)
 
 
 

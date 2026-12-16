@@ -16,6 +16,7 @@ import { Child } from './pages/child/child';
 import { ParentNew } from './pages/parent-new/parent-new';
 import { ChildNew } from './pages/child-new/child-new';
 import { HttpResource } from './http-resource/http-resource';
+import { ReactiveForm } from './pages/reactive-form/reactive-form';
 
 /**
 - module based app use loadchildren <loadChildren>
@@ -25,7 +26,7 @@ import { HttpResource } from './http-resource/http-resource';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'pages/parent',
+    redirectTo: 'pages/reactiveForm',
     pathMatch: 'full',
   },
   {
@@ -52,6 +53,10 @@ export const routes: Routes = [
   {
     path: 'pages/home',
     component: Home,
+  },
+  {
+    path: 'pages/reactiveForm',
+    component: ReactiveForm,
   },
   {
     path: 'pages/signals',
