@@ -3,13 +3,22 @@
     <h2 class="text-3xl text-blue-500 mb-5">Directives</h2>
 
     <div class="text-center mb-10">
-      <b>Attribute Directives</b>
+      <b class="text-red-500 font-weight-400">1. Attribute Directives</b>
+      <div>
+        <small>[ngClass] and [ngStyle]</small>
+      </div>
+
       <!-- <div [ngClass]="isActive ? 'active' : 'inactive'">User Status - using ngClass</div>
       <p [ngStyle]="{ color: textColor }">User Status - with ngStyle</p> -->
 
       <hr class="m-5" />
-      <b>Structural Directives</b>
-
+      <b class="text-red-500 font-weight-400">2. Structural Directives</b>
+      <div>
+        <small>older: *ngIf, *ngFor, ngSwitch</small>
+      </div>
+      <div>
+        <small>new: &#64;if, &#64;for, &#64;switch </small>
+      </div>
       <!-- 
         <p *ngIf="isActive" else otherTemplate>
             User Status - with *ngIf
@@ -56,7 +65,10 @@
         }
       }
 
-      <b>Custom Directives</b>
+      <b class="text-red-500 font-weight-400">3. Custom Directives</b>
+      <div>
+        <small>create using ng g directive [name]</small>
+      </div>
       <p appTextStyle>Example of Custom Directives</p>
     </div>
   </div>
