@@ -15,7 +15,7 @@ import { Parent } from './pages/parent/parent';
 import { Child } from './pages/child/child';
 import { ParentNew } from './pages/parent-new/parent-new';
 import { ChildNew } from './pages/child-new/child-new';
-import { HttpResource } from './http-resource/http-resource';
+import { HttpResource } from './pages/http-resource/http-resource';
 import { ReactiveForm } from './pages/reactive-form/reactive-form';
 import { ReactiveForm2 } from './reactive-form-2/reactive-form-2';
 

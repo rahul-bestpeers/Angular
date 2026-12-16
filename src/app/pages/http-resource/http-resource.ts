@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { PostService } from '../service/post-service';
-import { Post } from '../model/post';
+import { PostService } from '../../service/post-service';
+import { Post } from '../../model/post';
 import { httpResource } from '@angular/common/http';
 
 @Component({
