@@ -16,6 +16,7 @@ export const appConfig: ApplicationConfig = {
     // provideRouter(routes)
     provideRouter(routes, withPreloading(PreloadAllModules)), // 2nd para is for preloading technique see readme.md
     provideHttpClient(withInterceptors([authInterceptor, errorInterceptor, loggingInterceptor])), // this make http client available to angular's DI
+    // Before angular 22 => APP_INITIALIZER is the older dependency injection token
     provideAppInitializer(() => {
       localStorage.setItem('token', 'demo-token-123');
     }),

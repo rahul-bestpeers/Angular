@@ -472,6 +472,66 @@ export class PostService {
 2. DI-based/Class Interceptors
    Use the HttpInterceptor interface and a class; the older/traditional approach.
 
+# Forms
+- Template-driven Forms: simpler forms using directives such as [(ngModel)]
+- Signal Forms: Angular's newer signal-based forms approach, designed around Signals.
+   - see image **signalform in public directory**
+   eg profileModel = signal({
+         name:
+         email:
+      });
+      profileForm  = form(this.profileModel);
+
+- Reactive Forms: Form logic is defined in TypeScript using FormControl, FormGroup, FormArray, etc.
+   eg profileForm = this.fb.group({
+         name: ['', Validators.required],
+         email: ['', Validators. email]
+         });
+
+# Signal Forms
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # QUESTION ASKED
 
