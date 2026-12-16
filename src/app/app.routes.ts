@@ -17,6 +17,7 @@ import { ParentNew } from './pages/parent-new/parent-new';
 import { ChildNew } from './pages/child-new/child-new';
 import { HttpResource } from './http-resource/http-resource';
 import { ReactiveForm } from './pages/reactive-form/reactive-form';
+import { ReactiveForm2 } from './reactive-form-2/reactive-form-2';
 
 /**
 - module based app use loadchildren <loadChildren>
@@ -26,7 +27,7 @@ import { ReactiveForm } from './pages/reactive-form/reactive-form';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'pages/reactiveForm',
+    redirectTo: 'pages/form-builder',
     pathMatch: 'full',
   },
   {
@@ -57,6 +58,10 @@ export const routes: Routes = [
   {
     path: 'pages/reactiveForm',
     component: ReactiveForm,
+  },
+  {
+    path: 'pages/form-builder',
+    component: ReactiveForm2,
   },
   {
     path: 'pages/signals',
@@ -94,12 +99,12 @@ export const routes: Routes = [
     // since dashboards has its child component so it will have its own RouterOutlet
     path: 'pages/dashboard',
     // canActivate:[authGuard], //tell angular to check guard before activation the dashboards
-    canMatch:[dashboardMatchGuard], // match the route 
+    canMatch: [dashboardMatchGuard], // match the route
     // component:Dashboard,
     loadChildren: () =>
       import('./pages/dashboard/dashboards.routes').then((m) => [m.DASHBOARD_ROUTE]),
     // difference in canMatch vs canActive
-    // canActivte check wheater the routes is accessible or not 
+    // canActivte check wheater the routes is accessible or not
     // canMatch check for matching route if matched then run
   },
   //   wild card route should always be at last
