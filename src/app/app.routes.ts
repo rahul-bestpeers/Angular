@@ -17,7 +17,8 @@ import { ParentNew } from './pages/parent-new/parent-new';
 import { ChildNew } from './pages/child-new/child-new';
 import { HttpResource } from './pages/http-resource/http-resource';
 import { ReactiveForm } from './pages/reactive-form/reactive-form';
-import { ReactiveForm2 } from './reactive-form-2/reactive-form-2';
+import { ReactiveForm2 } from './pages/reactive-form-2/reactive-form-2';
+import { TemplateDrivenForm } from './pages/template-driven-form/template-driven-form';
 
 /**
 - module based app use loadchildren <loadChildren>
@@ -62,6 +63,10 @@ export const routes: Routes = [
   {
     path: 'pages/form-builder',
     component: ReactiveForm2,
+  },
+  {
+    path: 'pages/template-driven-form',
+    component: TemplateDrivenForm,
   },
   {
     path: 'pages/signals',
