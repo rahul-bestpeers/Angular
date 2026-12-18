@@ -19,7 +19,7 @@ import { HttpResource } from './pages/http-resource/http-resource';
 import { ReactiveForm } from './pages/reactive-form/reactive-form';
 import { ReactiveForm2 } from './pages/reactive-form-2/reactive-form-2';
 import { TemplateDrivenForm } from './pages/template-driven-form/template-driven-form';
-
+import { Pipe } from './pages/pipe/pipe';
 /**
 - module based app use loadchildren <loadChildren>
 - standalone component based app use lazyloading <loadComponent>
@@ -99,6 +99,10 @@ export const routes: Routes = [
   {
     path: 'pages/product-details/:id', // id route parameter and : means id is dynamic
     component: ProductDetail,
+  },
+   {
+    path: 'pages/pipe',
+    component: Pipe,
   },
   {
     // since dashboards has its child component so it will have its own RouterOutlet

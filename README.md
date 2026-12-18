@@ -546,14 +546,20 @@ so both interface and class are used to represend **Data Models** in angular
 3. Progressive Enhancement: Fallback for older browsers without HTML5 validation.
 
 
+# Pipes
+1. Built in pipes
+2. custom pipes
+3. pure and impure pipe
+4. Pipes usage with signal and control flow
 
+1.Built-in pipes to use builti in pipe either 
+- for all pipes = import { CommonModule } from '@angular/common';
+- for specific pipe = import { UpperCasePipe } from '@angular/common';
 
-
-
-
-
-
-
+## What are Pipes ?
+- Pipes are mainly used to transform data for display without changing the original value.
+- Angular Pipes are a powerful tool for transforming and formatting data in Angular templates.
+- A pipe takes data as input, transforms it, and returns the transformed data for display.
 
 
 

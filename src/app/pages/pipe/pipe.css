@@ -1,0 +1,62 @@
+
+.pipe-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: white;
+}
+
+.pipe-table th,
+.pipe-table td {
+  padding: 10px 14px;
+  border: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.pipe-table th {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.pipe-table tbody tr:nth-child(4n + 1) {
+  background: #f0fdfa;
+}
+
+.pipe-table tbody tr:nth-child(4n + 2) {
+  background: #fefce8;
+}
+
+.pipe-table tbody tr:nth-child(4n + 3) {
+  background: #fdf2f8;
+}
+
+.pipe-table tbody tr:nth-child(4n) {
+  background: #f5f3ff;
+}
+
+.pipe-table td:first-child {
+  width: 30%;
+  font-weight: 600;
+  color: #334155;
+}
+
+.pipe-table td:last-child {
+  width: 70%;
+  color: #0f766e;
+  overflow-wrap: anywhere;
+}
+
+.pipe-table .note {
+  display: block;
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 5px;
+  line-height: 1.5;
+}
+
+.pipe-table pre {
+  margin: 0;
+  white-space: pre-wrap;
+}

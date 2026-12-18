@@ -1,0 +1,200 @@
+<table class="pipe-table">
+  <thead>
+    <tr>
+      <th>Pipe Name / Notes</th>
+      <th>Output</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>Uppercase</td>
+      <td>{{ title | uppercase }}</td>
+    </tr>
+
+    <tr>
+      <td>Lowercase</td>
+      <td>{{ title1 | lowercase }}</td>
+    </tr>
+
+    <tr>
+      <td>
+        Titlecase
+        <small class="note"> Turn first to uppercase and rest to lowercase </small>
+      </td>
+      <td>{{ title2 | titlecase }}</td>
+    </tr>
+
+    <tr>
+      <td>
+        Titlecase
+        <small class="note"> Turn first to uppercase and rest to lowercase </small>
+      </td>
+      <td>{{ title3 | titlecase }}</td>
+    </tr>
+
+    <tr>
+      <td>Signal with pipe</td>
+      <td>
+        {{ rate() | currency: 'INR' }}
+      </td>
+    </tr>
+
+    <tr>
+      <td>Computed with pipe</td>
+      <td>
+        {{ totalCost() | currency: 'INR' }}
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Pipe Chaining
+        <small class="note"> using mulitple pipes in a single item </small>
+      </td>
+
+      <td>{{ title4 | slice: 0 : 8 | lowercase | uppercase | titlecase }}</td>
+    </tr>
+
+    <tr>
+      <td>Discount</td>
+      <td>{{ discount | percent }}</td>
+    </tr>
+
+    <!-- slice:si:ei -->
+    <tr>
+      <td>Slice</td>
+      <td>{{ arr | slice: 0 : 5 }}</td>
+    </tr>
+
+    <!-- <div>{{ date | dd/mm/yyyy }}</div> -->
+
+    <tr>
+      <td>
+        Async Pipe
+        <small class="note">
+          Unwarp observables and promise values. <br />
+          when working with Observable. when feed-posts api it return an observable/promise
+          therefore either have to subscribe to it or can use async pipe.
+        </small>
+      </td>
+      <td>
+        @for (p of posts | async; track p.id) {
+          <div>{{ p.id + '. ' + p.title }}</div>
+        }
+      </td>
+    </tr>
+
+    <tr>
+      <td>Currency Pipe</td>
+      <td>
+        <!-- default is dollar  {{ price | currency }} -->
+        <!-- default is dollar  {{ price | currency:'INR'/'Eur' }}-->
+        {{ price | currency: 'EUR' }}
+      </td>
+    </tr>
+
+    <tr>
+      <td>Date pipe</td>
+      <td>
+        <!-- date: 'DD/MM/YY'/'medium' -->
+        {{ date | date: 'medium' }}
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Decimal or Number pipe
+        <small class="note">
+          <!-- number -->
+          <!-- number: '1.2-2' -->
+          <!-- 1 is minimum no. of interger digit
+          2 is minimum number of decimal digit
+          2 is maximum number of decimal digit -->
+          price | number: '1.2-2'<br />
+          1 is minimum no. of interger digit<br />
+          2 is minimum number of decimal digit<br />
+          2 is maximum number of decimal digit
+        </small>
+      </td>
+      <td>{{ price | number: '1.2-2' }}</td>
+    </tr>
+
+    <tr>
+      <td>
+        i18nPlural pipe
+        <small class="note">
+          display different text based on **numeric** value its like switch case
+        </small>
+      </td>
+      <td>
+        {{
+          items
+            | i18nPlural
+              : {
+                  '=0': 'No items',
+                  '=1': 'One item',
+                  other: '# items',
+                }
+        }}
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        i18nSelect pipe
+        <small class="note">
+          display different text based on **string** value its like switch case
+        </small>
+      </td>
+      <td>
+        {{
+          gender
+            | i18nSelect
+              : {
+                  male: 'He',
+                  female: 'She',
+                  other: 'They',
+                }
+        }}
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Json pipe
+        <small class="note">
+          use pre [preserve format]tag with json to print value in next line each
+        </small>
+      </td>
+      <td>
+        <pre>{{ userObj | json }}</pre>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        keyvalue pipe
+        <small class="note"> conver object or map into key value pairs </small>
+      </td>
+      <td>
+        @for (u of userObj | keyvalue; track u.key) {
+          <div>{{ u.key }}:{{ u.value }}</div>
+        }
+      </td>
+    </tr>
+
+    <tr>
+      <td>control flow with pipe</td>
+      <td>
+        @if (userObj) {
+          @for (u of userObj | keyvalue; track u.key) {
+            <div>{{ u.key | titlecase }} = {{ u.value}}</div>
+          }
+        } @else {
+          <div>No user exist</div>
+        }
+      </td>
+    </tr>
+  </tbody>
+</table>
