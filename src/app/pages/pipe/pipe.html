@@ -189,10 +189,29 @@
       <td>
         @if (userObj) {
           @for (u of userObj | keyvalue; track u.key) {
-            <div>{{ u.key | titlecase }} = {{ u.value}}</div>
+            <div>{{ u.key | titlecase }} = {{ u.value }}</div>
           }
         } @else {
           <div>No user exist</div>
+        }
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Custom pipe
+        <small class="note"> trucatePipe or trucatePipe:number </small>
+      </td>
+      <td>{{ description() | trucatePipe: 50 }}</td>
+    </tr>
+
+    <tr>
+      <td>
+        Custom pipe for array
+        <small class="note"> </small>
+      </td>
+      <td>
+        @for (e of employes; track e.id) {
+          <div>{{ e.name }} : {{ e.role | role }}</div>
         }
       </td>
     </tr>

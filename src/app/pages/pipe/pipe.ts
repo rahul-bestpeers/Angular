@@ -2,14 +2,16 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule, JsonPipe } from '@angular/common';
 import { PostService } from '../../service/post-service';
 import { User } from '../../interfaces/user';
+import { TrucatePipePipe } from '../../pipes/trucate-pipe-pipe';
+import { RolePipe } from '../../pipes/role-pipe';
 @Component({
-  imports: [CommonModule, JsonPipe],
+  imports: [CommonModule, TrucatePipePipe, RolePipe, JsonPipe],
   selector: 'app-pipe',
   styleUrl: './pipe.css',
   templateUrl: './pipe.html',
 })
 export class Pipe {
-  constructor(){
+  constructor() {
     // this.userObj = null
   }
   // lowercase
@@ -53,11 +55,20 @@ export class Pipe {
   gender = 'male';
 
   //! json pipe
-  userObj : User | null = {
+  userObj: User | null = {
     // firstName: 'rahul',
     // lastName: 'bestpeers',
     // email: 'indore',
     // password: 'dfldks&#(',
     // isCheck: false,
   };
+
+  // custom pipe
+  description = signal('Angular is a statically type language');
+
+  employes = [
+    { id: 1, name: 'Saanvi', role: 'developer' },
+    { id: 2, name: 'Navya', role: 'designer' },
+    { id: 3, name: 'Pooja', role: 'manager' },
+  ];
 }

@@ -560,22 +560,170 @@ so both interface and class are used to represend **Data Models** in angular
 - Pipes are mainly used to transform data for display without changing the original value.
 - Angular Pipes are a powerful tool for transforming and formatting data in Angular templates.
 - A pipe takes data as input, transforms it, and returns the transformed data for display.
+1. UpperCase
+   {{ title | uppercase }}
 
+2. LowerCase
+   {{ title | lowercase }}
 
+3. TitleCase
+   {{ title | titlecase }}
 
+4. Slice
+   {{ arr | slice:0:5 }}
 
+5. Currency
+   {{ price | currency }}
 
+6. Currency (INR)
+   {{ price | currency:'INR' }}
 
+7. Percent
+   {{ discount | percent }}
 
+8. Number
+   {{ price | number }}
 
+9. Decimal
+   {{ price | number:'1.2-2' }}
 
+10. Date
+    {{ date | date }}
 
+11. Date (Custom)
+    {{ date | date:'dd/MM/yyyy' }}
 
+12. Date (Medium)
+    {{ date | date:'medium' }}
+    1. Default
+   {{ date | date }}
 
+   2. Short
+      {{ date | date:'short' }}
 
+   3. Medium
+      {{ date | date:'medium' }}
 
+   4. Long
+      {{ date | date:'long' }}
 
+   5. Full
+      {{ date | date:'full' }}
 
+   6. Short Date
+      {{ date | date:'shortDate' }}
+
+   7. Medium Date
+      {{ date | date:'mediumDate' }}
+
+   8. Long Date
+      {{ date | date:'longDate' }}
+
+   9. Full Date
+      {{ date | date:'fullDate' }}
+
+   10. Short Time
+      {{ date | date:'shortTime' }}
+
+   11. Medium Time
+      {{ date | date:'mediumTime' }}
+
+   12. Long Time
+      {{ date | date:'longTime' }}
+
+   13. Full Time
+      {{ date | date:'fullTime' }}
+
+   14. Custom Date (DD/MM/YYYY)
+      {{ date | date:'dd/MM/yyyy' }}
+
+   15. Custom Date (MM/DD/YYYY)
+      {{ date | date:'MM/dd/yyyy' }}
+
+   16. Year
+      {{ date | date:'yyyy' }}
+
+   17. Month
+      {{ date | date:'MMMM' }}
+
+   18. Short Month
+      {{ date | date:'MMM' }}
+
+   19. Day
+      {{ date | date:'dd' }}
+
+   20. Day Name
+      {{ date | date:'EEEE' }}
+
+   21. Short Day Name
+      {{ date | date:'EEE' }}
+
+   22. Time (12-hour)
+      {{ date | date:'hh:mm:ss a' }}
+
+   23. Time (24-hour)
+      {{ date | date:'HH:mm:ss' }}
+
+   24. Date and Time
+      {{ date | date:'dd/MM/yyyy HH:mm:ss' }}
+
+25. UTC Timezone
+    {{ date | date:'medium':'UTC' }}
+
+13. Async
+    {{ posts | async }}
+
+14. JSON
+    {{ userObj | json }}
+
+15. KeyValue
+    {{ userObj | keyvalue }}
+
+16. i18nPlural
+    {{ items | i18nPlural: pluralMap }}
+
+17. i18nSelect
+    {{ gender | i18nSelect: genderMap }}
+
+18. Pipe Chaining
+    {{ title | slice:0:8 | lowercase | uppercase | titlecase }}
+
+19. Custom Pipe
+    {{ title | custom }}
+
+# Custom pipes
+
+Types of Pipes :
+- Pure Pipes:
+   - A pure pipe runs when Angular detects a relevant change in its input.
+   - recommended becoz of opposite of 2nd point of impure pipes.
+- Impure Pipes: 
+   - Impure pipes can run more frequently and may affect application performance.
+   - run at every change detection cycle doesnot matter input reference has changed or not.
+   - effect application perfomance
+
+```js
+import { Pipe, PipeTransform } from '@angular/core';
+
+@Pipe({
+  name: 'trucatePipe',
+  pure:true // this is true by default 
+})
+export class TrucatePipePipe implements PipeTransform {
+  transform(value: string, limit: number = 30): string {
+    if (value) {
+      return value.length > 30 ? value.substring(0, limit) + '...' : value;
+    }
+    return '';
+  }
+}
+```
+
+# Life cycle hooks
+- Lifecycle hooks are a series of methods that Angular calls at different stages of a component's life cycle. 
+- These hooks allow developers to execute specific code at specific points, such as when a component is initialized, updated, or destroyed.
+
+- 8 Lifecycle hook methods and 2 modern render call back
 
 
 
